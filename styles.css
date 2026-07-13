@@ -1,0 +1,19 @@
+/* Smooth scrolling global */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Spline Sans", sans-serif;
+}
+
+.glass-nav {
+  background: rgba(17, 33, 23, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom scroll offset untuk fixed navbar */
+section {
+  scroll-margin-top: 80px;
+}
