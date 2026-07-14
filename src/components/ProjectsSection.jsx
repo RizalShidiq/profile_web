@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { client } from "@/sanity/client";
 
 export default async function ProjectsSection() {
@@ -51,42 +50,33 @@ export default async function ProjectsSection() {
   return (
     <section className="py-20 px-6 bg-surface-dark/30" id="projects">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12 flex justify-between items-end">
-          <div>
-            <h3 className="text-primary font-bold text-sm uppercase tracking-widest mb-2">Portfolio</h3>
-            <h2 className="text-3xl font-bold text-white">Recent Projects</h2>
-          </div>
-          <Link href="/projects" className="hidden md:flex items-center gap-1 text-primary text-sm font-bold hover:gap-2 transition-all">
-            View All Projects <span className="material-symbols-outlined text-base">arrow_forward</span>
-          </Link>
+        <div className="mb-12">
+          <h3 className="text-primary font-bold text-sm uppercase tracking-widest mb-2">Portfolio</h3>
+          <h2 className="text-3xl font-bold text-white">Recent Projects</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <div key={index} className="group bg-[#112117] rounded-2xl overflow-hidden border border-[#254632] hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
-              <Link href={`/projects/${project.slug}`}>
-                <div className="relative h-48 overflow-hidden cursor-pointer">
-                  <div
-                    className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundImage: `url(${project.coverImage})` }}
-                  ></div>
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                    {project.demoUrl && (
-                      <a className="p-2 bg-primary rounded-full text-[#112117] hover:scale-110 transition-transform" href={project.demoUrl} title="View Demo">
-                        <span className="material-symbols-outlined">visibility</span>
-                      </a>
-                    )}
-                    {project.repoUrl && (
-                      <a className="p-2 bg-white rounded-full text-[#112117] hover:scale-110 transition-transform" href={project.repoUrl} title="View Code">
-                        <span className="material-symbols-outlined">code</span>
-                      </a>
-                    )}
-                  </div>
+              <div className="relative h-48 overflow-hidden">
+                <div
+                  className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url(${project.coverImage})` }}
+                ></div>
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                  {project.demoUrl && (
+                    <a className="p-3 bg-primary rounded-full text-[#112117] hover:scale-110 transition-transform flex items-center justify-center" href={project.demoUrl} target="_blank" rel="noopener noreferrer" title="View Demo">
+                      <span className="material-symbols-outlined">visibility</span>
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a className="p-3 bg-white rounded-full text-[#112117] hover:scale-110 transition-transform flex items-center justify-center" href={project.repoUrl} target="_blank" rel="noopener noreferrer" title="View Code">
+                      <span className="material-symbols-outlined">code</span>
+                    </a>
+                  )}
                 </div>
-              </Link>
+              </div>
               <div className="p-6">
-                <Link href={`/projects/${project.slug}`}>
-                  <h4 className="text-white text-xl font-bold mb-2 hover:text-primary transition-colors cursor-pointer">{project.title}</h4>
-                </Link>
+                <h4 className="text-white text-xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h4>
                 <p className="text-gray-400 text-sm mb-4 line-clamp-2">{project.summary}</p>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack?.map((tech, i) => (
@@ -97,10 +87,10 @@ export default async function ProjectsSection() {
             </div>
           ))}
         </div>
-        <div className="mt-8 text-center md:hidden">
-          <Link href="/projects" className="inline-flex items-center gap-1 text-primary text-sm font-bold hover:gap-2 transition-all">
-            View All Projects <span className="material-symbols-outlined text-base">arrow_forward</span>
-          </Link>
+        <div className="mt-12 flex justify-center">
+          <a href="https://github.com/RizalShidiq" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-3 bg-surface-dark border border-[#254632] hover:border-primary text-white hover:text-primary rounded-full font-bold transition-all hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1">
+            View more <span className="material-symbols-outlined text-base">open_in_new</span>
+          </a>
         </div>
       </div>
     </section>

@@ -1,6 +1,27 @@
-import Link from "next/link";
+import { client } from "@/sanity/client";
 
-export default function HeroSection() {
+export default async function HeroSection() {
+  let profile = null;
+  try {
+    profile = await client.fetch(
+      `*[_type == "profile"][0]{ 
+        name, 
+        role, 
+        "heroImage": heroImage.asset->url, 
+        "cvUrl": cvFile.asset->url 
+      }`
+    );
+  } catch (error) {
+    console.error("Sanity fetch error:", error.message);
+  }
+
+  const data = {
+    name: profile?.name || "Rizal Nur Afifuddin Shidiq",
+    role: profile?.role || "Web Developer",
+    heroImage: profile?.heroImage || "/img/1.jpg",
+    cvUrl: profile?.cvUrl || "#"
+  };
+
   return (
     <section className="relative pt-32 pb-20 px-6 min-h-screen flex items-center justify-center" id="home">
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10"></div>
@@ -14,25 +35,18 @@ export default function HeroSection() {
             Available for work
           </div>
           <h2 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
-            Hi, I’m Rizal Nur Afifuddin Shidiq, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#254632]">Web Developer</span>
+            Hi, I’m {data.name}, <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-[#254632]">{data.role}</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-lg leading-relaxed">
-            I craft responsive websites where technology meets creativity. Building seamless digital experiences with clean code and modern design principles.
-          </p>
           <div className="flex gap-4 mt-4">
             <a
               className="px-8 py-3 bg-primary text-[#112117] rounded-full font-bold hover:bg-opacity-90 transition-transform hover:scale-105 shadow-[0_0_20px_rgba(54,226,123,0.3)]"
-              href="#"
+              href={data.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Download CV
             </a>
-            <Link
-              className="px-8 py-3 bg-transparent border border-[#254632] text-white rounded-full font-bold hover:border-primary hover:text-primary transition-colors"
-              href="#contact"
-            >
-              Contact Me
-            </Link>
           </div>
         </div>
         <div className="relative group">
@@ -40,8 +54,8 @@ export default function HeroSection() {
           <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#254632] bg-surface-dark">
             <div
               className="w-full h-full bg-cover bg-center"
-              title="Professional portrait of a web developer smiling in a studio setting"
-              style={{ backgroundImage: "url(/img/1.jpg)" }}
+              title="Professional portrait"
+              style={{ backgroundImage: `url('${data.heroImage}')` }}
             ></div>
           </div>
         </div>

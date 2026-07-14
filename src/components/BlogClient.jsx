@@ -1,0 +1,132 @@
+"use client";
+import { useState, useEffect } from "react";
+import { PortableText } from "next-sanity";
+
+export default function BlogClient({ posts }) {
+  const [selectedPost, setSelectedPost] = useState(null);
+
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (selectedPost) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [selectedPost]);
+
+  return (
+    <>
+      <div className="grid md:grid-cols-3 gap-8">
+        {posts.map((post, index) => (
+          <div key={index} className="group bg-[#112117] rounded-2xl overflow-hidden border border-[#254632] hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 flex flex-col">
+            <div 
+              className="block relative h-48 overflow-hidden cursor-pointer"
+              onClick={() => setSelectedPost(post)}
+            >
+              {post.mainImage ? (
+                <div
+                  className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url(${post.mainImage})` }}
+                ></div>
+              ) : (
+                <div className="w-full h-full bg-[#112117] flex items-center justify-center">
+                  <span className="material-symbols-outlined text-4xl text-gray-500">article</span>
+                </div>
+              )}
+            </div>
+            <div className="p-6 flex flex-col flex-grow">
+              <p className="text-gray-400 text-xs mb-3 font-medium uppercase tracking-wider">
+                {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric'
+                })}
+              </p>
+              <h4 
+                className="text-white text-xl font-bold mb-4 hover:text-primary transition-colors line-clamp-2 cursor-pointer"
+                onClick={() => setSelectedPost(post)}
+              >
+                {post.title}
+              </h4>
+              <div className="mt-auto pt-4 border-t border-[#254632]">
+                <button 
+                  onClick={() => setSelectedPost(post)}
+                  className="inline-flex items-center gap-2 text-primary text-sm font-bold hover:gap-3 transition-all cursor-pointer"
+                >
+                  Read Article <span className="material-symbols-outlined text-base">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Modal Popup */}
+      {selectedPost && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm transition-opacity">
+          <div 
+            className="absolute inset-0 cursor-pointer"
+            onClick={() => setSelectedPost(null)}
+          ></div>
+          <div className="relative w-full max-w-3xl max-h-[90vh] bg-[#112117] border border-[#254632] rounded-2xl flex flex-col shadow-2xl shadow-primary/10">
+            {/* Close Button */}
+            <button 
+              onClick={() => setSelectedPost(null)}
+              className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-primary text-white hover:text-[#112117] rounded-full transition-colors flex items-center justify-center"
+            >
+              <span className="material-symbols-outlined text-xl">close</span>
+            </button>
+
+            {/* Modal Content - Scrollable Area */}
+            <div className="overflow-y-auto w-full rounded-2xl custom-scrollbar">
+              {selectedPost.mainImage && (
+                <div 
+                  className="w-full h-64 sm:h-80 bg-cover bg-center"
+                  style={{ backgroundImage: `url(${selectedPost.mainImage})` }}
+                ></div>
+              )}
+              <div className="p-6 sm:p-10">
+                <p className="text-primary text-sm font-medium uppercase tracking-wider mb-3">
+                  {new Date(selectedPost.publishedAt).toLocaleDateString("en-US", {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">{selectedPost.title}</h2>
+                <div className="text-gray-300 leading-relaxed space-y-4">
+                  {selectedPost.body ? (
+                    <PortableText 
+                      value={selectedPost.body} 
+                      components={{
+                        block: {
+                          normal: ({children}) => <p className="mb-4">{children}</p>,
+                          h1: ({children}) => <h1 className="text-3xl font-bold text-white mb-4 mt-8">{children}</h1>,
+                          h2: ({children}) => <h2 className="text-2xl font-bold text-white mb-4 mt-8">{children}</h2>,
+                          h3: ({children}) => <h3 className="text-xl font-bold text-white mb-3 mt-6">{children}</h3>,
+                          blockquote: ({children}) => <blockquote className="border-l-4 border-primary pl-4 italic text-gray-400 mb-4 bg-primary/5 py-2 rounded-r-lg">{children}</blockquote>,
+                        },
+                        list: {
+                          bullet: ({children}) => <ul className="list-disc list-inside mb-4 space-y-2">{children}</ul>,
+                          number: ({children}) => <ol className="list-decimal list-inside mb-4 space-y-2">{children}</ol>,
+                        },
+                        marks: {
+                          strong: ({children}) => <strong className="text-white font-bold">{children}</strong>,
+                          em: ({children}) => <em className="italic">{children}</em>,
+                          link: ({value, children}) => <a href={value?.href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{children}</a>,
+                        }
+                      }}
+                    />
+                  ) : (
+                    <p className="text-gray-400">No content available for this article.</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

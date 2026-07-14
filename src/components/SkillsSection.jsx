@@ -1,10 +1,27 @@
-export default function SkillsSection() {
-  const skills = [
-    { name: "HTML & CSS", icon: "html", percentage: 95 },
-    { name: "JavaScript", icon: "javascript", percentage: 85 },
-    { name: "React / Next.js", icon: "code_blocks", percentage: 80 },
-    { name: "UI/UX Design", icon: "brush", percentage: 75 },
-  ];
+import { client } from "@/sanity/client";
+
+export default async function SkillsSection() {
+  let skills = [];
+  try {
+    skills = await client.fetch(
+      `*[_type == "skill"] | order(order asc){
+        name,
+        icon,
+        percentage
+      }`
+    );
+  } catch (error) {
+    console.error("Sanity fetch error:", error.message);
+  }
+
+  if (!skills || skills.length === 0) {
+    skills = [
+      { name: "HTML & CSS", icon: "html", percentage: 95 },
+      { name: "JavaScript", icon: "javascript", percentage: 85 },
+      { name: "React / Next.js", icon: "code_blocks", percentage: 80 },
+      { name: "UI/UX Design", icon: "brush", percentage: 75 },
+    ];
+  }
 
   return (
     <section className="py-20 px-6" id="skills">
