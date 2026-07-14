@@ -38,7 +38,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 glass-nav border-b border-[#254632]">
+    <header className="fixed top-0 left-0 w-full z-50 glass-nav border-b border-border-card">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-primary text-3xl">code</span>
@@ -58,7 +58,7 @@ export default function Navbar() {
           ))}
           <Link
             href="#contact"
-            className="px-5 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold border border-primary/20 hover:bg-primary hover:text-[#112117] transition-all"
+            className="px-5 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold border border-primary/20 hover:bg-primary hover:text-[#0f0f1e] transition-all"
           >
             Contact
           </Link>
@@ -71,7 +71,7 @@ export default function Navbar() {
         </button>
       </div>
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-surface-dark border-t border-[#254632] p-4 flex flex-col gap-4">
+        <div className="md:hidden bg-surface-dark border-t border-border-card p-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.name}

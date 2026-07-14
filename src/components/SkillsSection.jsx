@@ -5,6 +5,7 @@ export default async function SkillsSection() {
   try {
     skills = await client.fetch(
       `*[_type == "skill"] | order(order asc){
+        _id,
         name,
         icon,
         percentage
@@ -16,31 +17,30 @@ export default async function SkillsSection() {
 
   if (!skills || skills.length === 0) {
     skills = [
-      { name: "HTML & CSS", icon: "html", percentage: 95 },
-      { name: "JavaScript", icon: "javascript", percentage: 85 },
-      { name: "React / Next.js", icon: "code_blocks", percentage: 80 },
-      { name: "UI/UX Design", icon: "brush", percentage: 75 },
+      { _id: "1", name: "HTML & CSS", icon: "html", percentage: 95 },
+      { _id: "2", name: "JavaScript", icon: "javascript", percentage: 85 },
+      { _id: "3", name: "React / Next.js", icon: "code_blocks", percentage: 80 },
+      { _id: "4", name: "UI/UX Design", icon: "brush", percentage: 75 },
     ];
   }
 
   return (
     <section className="py-20 px-6" id="skills">
       <div className="max-w-5xl mx-auto">
-        <div className="mb-12 text-center">
-          <h3 className="text-primary font-bold text-sm uppercase tracking-widest mb-2">My Expertise</h3>
-          <h2 className="text-3xl font-bold text-white">Skills &amp; Tools</h2>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {skills.map((skill, index) => (
-            <div key={index} className="bg-surface-dark p-6 rounded-2xl border border-[#254632] hover:border-primary/50 transition-colors group">
-              <div className="w-12 h-12 rounded-full bg-[#112117] flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                <span className="material-symbols-outlined text-primary text-2xl">{skill.icon}</span>
+          <h2 className="section-title-design mb-16">Technologies I Use</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {skills.map((skill) => (
+            <div key={skill._id} className="glass-card relative overflow-hidden before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-primary-gradient before:scale-x-0 before:transition-transform before:duration-300 hover:before:scale-x-100 flex flex-col items-center gap-4 group">
+              <div className="w-16 h-16 rounded-full bg-[rgba(255,255,255,0.05)] flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(102,126,234,0.1)] group-hover:shadow-[0_0_20px_rgba(102,126,234,0.3)]">
+                <span className="material-symbols-outlined text-3xl text-primary">{skill.icon}</span>
               </div>
-              <h4 className="text-white font-bold mb-2">{skill.name}</h4>
-              <div className="w-full bg-[#112117] rounded-full h-1.5 mb-1">
-                <div className="bg-primary h-1.5 rounded-full" style={{ width: `${skill.percentage}%` }}></div>
+              <div className="text-center w-full">
+                <h4 className="text-white font-bold mb-2">{skill.name}</h4>
+                <div className="w-full bg-surface-dark rounded-full h-1.5 overflow-hidden mb-2">
+                  <div className="bg-primary h-1.5 rounded-full" style={{ width: `${skill.percentage}%` }}></div>
+                </div>
+                <span className="text-xs text-primary font-medium">{skill.percentage}%</span>
               </div>
-              <span className="text-xs text-primary font-medium">{skill.percentage}%</span>
             </div>
           ))}
         </div>

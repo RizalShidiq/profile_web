@@ -7,6 +7,7 @@ const projectSchema = {
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     },
     {
       name: 'slug',
@@ -28,7 +29,8 @@ const projectSchema = {
     {
       name: 'summary',
       title: 'Summary',
-      type: 'string',
+      type: 'text',
+      validation: (Rule) => Rule.required(),
     },
     {
       name: 'techStack',
@@ -50,7 +52,7 @@ const projectSchema = {
       name: 'content',
       title: 'Content',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [{type: 'block'}],
     },
   ],
 };

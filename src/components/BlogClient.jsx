@@ -5,6 +5,8 @@ import { PortableText } from "next-sanity";
 export default function BlogClient({ posts }) {
   const [selectedPost, setSelectedPost] = useState(null);
 
+  const closeModal = () => setSelectedPost(null);
+
   // Lock body scroll when modal is open
   useEffect(() => {
     if (selectedPost) {
@@ -19,7 +21,7 @@ export default function BlogClient({ posts }) {
     <>
       <div className="grid md:grid-cols-3 gap-8">
         {posts.map((post, index) => (
-          <div key={index} className="group bg-[#112117] rounded-2xl overflow-hidden border border-[#254632] hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 flex flex-col">
+          <div key={post._id || index} className="group glass-card p-0 overflow-hidden flex flex-col cursor-pointer">
             <div 
               className="block relative h-48 overflow-hidden cursor-pointer"
               onClick={() => setSelectedPost(post)}
@@ -30,7 +32,7 @@ export default function BlogClient({ posts }) {
                   style={{ backgroundImage: `url(${post.mainImage})` }}
                 ></div>
               ) : (
-                <div className="w-full h-full bg-[#112117] flex items-center justify-center">
+                <div className="w-full h-full bg-surface-dark flex items-center justify-center">
                   <span className="material-symbols-outlined text-4xl text-gray-500">article</span>
                 </div>
               )}
@@ -43,18 +45,19 @@ export default function BlogClient({ posts }) {
                   day: 'numeric'
                 })}
               </p>
-              <h4 
-                className="text-white text-xl font-bold mb-4 hover:text-primary transition-colors line-clamp-2 cursor-pointer"
-                onClick={() => setSelectedPost(post)}
-              >
+              <h4 className="text-white text-xl font-bold mb-2 group-hover:text-primary transition-colors cursor-pointer" onClick={() => setSelectedPost(post)}>
                 {post.title}
               </h4>
-              <div className="mt-auto pt-4 border-t border-[#254632]">
+              <p className="text-gray-400 text-sm mb-4 line-clamp-3">
+                {/* Optional: Add summary logic here if you add summary to post schema later */}
+              </p>
+              <div className="mt-auto pt-4 border-t border-border-card">
                 <button 
                   onClick={() => setSelectedPost(post)}
-                  className="inline-flex items-center gap-2 text-primary text-sm font-bold hover:gap-3 transition-all cursor-pointer"
+                  className="flex items-center text-primary text-sm font-bold"
                 >
-                  Read Article <span className="material-symbols-outlined text-base">arrow_forward</span>
+                  <span>Read Article</span>
+                  <span className="material-symbols-outlined text-sm ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
                 </button>
               </div>
             </div>
@@ -67,13 +70,13 @@ export default function BlogClient({ posts }) {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm transition-opacity">
           <div 
             className="absolute inset-0 cursor-pointer"
-            onClick={() => setSelectedPost(null)}
+            onClick={closeModal}
           ></div>
-          <div className="relative w-full max-w-3xl max-h-[90vh] bg-[#112117] border border-[#254632] rounded-2xl flex flex-col shadow-2xl shadow-primary/10">
+          <div className="relative w-full max-w-3xl max-h-[90vh] glass-card p-0 flex flex-col">
             {/* Close Button */}
             <button 
-              onClick={() => setSelectedPost(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-primary text-white hover:text-[#112117] rounded-full transition-colors flex items-center justify-center"
+              onClick={closeModal}
+              className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-primary text-white hover:text-[#0f0f1e] rounded-full transition-colors flex items-center justify-center"
             >
               <span className="material-symbols-outlined text-xl">close</span>
             </button>
@@ -94,8 +97,11 @@ export default function BlogClient({ posts }) {
                     day: 'numeric'
                   })}
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">{selectedPost.title}</h2>
-                <div className="text-gray-300 leading-relaxed space-y-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                  {selectedPost.title}
+                </h2>
+                
+                <div className="prose prose-invert prose-primary max-w-none text-gray-300 leading-relaxed space-y-4">
                   {selectedPost.body ? (
                     <PortableText 
                       value={selectedPost.body} 

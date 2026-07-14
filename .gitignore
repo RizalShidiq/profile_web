@@ -43,3 +43,7 @@ next-env.d.ts
 # AI Agent Config
 AGENTS.md
 CLAUDE.md
+
+# Design References
+CONTOH DESIGN/
+theme-colors.md

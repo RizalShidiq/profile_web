@@ -7,6 +7,7 @@ const postSchema = {
       name: 'title',
       title: 'Title',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     },
     {
       name: 'slug',
@@ -34,7 +35,8 @@ const postSchema = {
       name: 'body',
       title: 'Body',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [{type: 'block'}],
+      validation: (Rule) => Rule.required(),
     },
   ],
 };

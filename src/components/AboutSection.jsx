@@ -21,8 +21,9 @@ export default async function AboutSection() {
   };
 
   return (
-    <section className="py-20 px-6 bg-surface-dark/30" id="about">
+    <section className="py-20 px-6 relative" id="about">
       <div className="max-w-5xl mx-auto">
+        <h2 className="section-title-design mb-12">About Me</h2>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-2xl overflow-hidden h-96 w-full">
             <div
@@ -30,15 +31,13 @@ export default async function AboutSection() {
               title="Abstract code"
               style={{ backgroundImage: `url('${data.aboutImage}')` }}
             ></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#112117] to-transparent opacity-60"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-surface-dark to-transparent opacity-60"></div>
           </div>
-          <div className="flex flex-col gap-6">
-            <h3 className="text-primary font-bold text-sm uppercase tracking-widest">About Me</h3>
-            <h2 className="text-3xl font-bold text-white">Who I Am</h2>
-            <p className="text-gray-400 leading-relaxed">
+          <div className="flex flex-col gap-6 glass-card">
+            <p className="text-gray-300 leading-relaxed text-lg">
               {data.aboutDescription1}
             </p>
-            <p className="text-gray-400 leading-relaxed">
+            <p className="text-gray-300 leading-relaxed text-lg">
               {data.aboutDescription2}
             </p>
           </div>

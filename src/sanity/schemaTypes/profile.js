@@ -10,8 +10,9 @@ export default {
     },
     {
       name: 'role',
-      title: 'Role / Job Title',
+      title: 'Role',
       type: 'string',
+      validation: (Rule) => Rule.required(),
     },
     {
       name: 'heroImage',
@@ -32,13 +33,15 @@ export default {
     },
     {
       name: 'aboutDescription1',
-      title: 'About Paragraph 1',
+      title: 'About Description 1',
       type: 'text',
+      validation: (Rule) => Rule.required(),
     },
     {
       name: 'aboutDescription2',
-      title: 'About Paragraph 2',
+      title: 'About Description 2',
       type: 'text',
+      validation: (Rule) => Rule.required(),
     },
   ]
 };

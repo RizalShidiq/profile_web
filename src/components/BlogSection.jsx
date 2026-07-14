@@ -57,13 +57,8 @@ export default async function BlogSection() {
   return (
     <section className="py-20 px-6" id="blog">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
-          <h3 className="text-primary font-bold text-sm uppercase tracking-widest mb-2">Insights</h3>
-          <h2 className="text-3xl font-bold text-white">Latest Articles</h2>
-        </div>
-        
+          <h2 className="section-title-design mb-16">Recent Articles</h2>
         <BlogClient posts={posts} />
-
       </div>
     </section>
   );
