@@ -55,6 +55,10 @@ body {
 
 section {
   scroll-margin-top: 80px;
+  border-bottom: 1px solid var(--card-border);
+}
+section:last-of-type {
+  border-bottom: none;
 }
 
 /* ========== CSS from CONTOH DESIGN ========== */
