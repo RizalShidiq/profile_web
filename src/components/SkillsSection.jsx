@@ -30,8 +30,8 @@ export default async function SkillsSection() {
           <h2 className="section-title-design mb-16">Technologies I Use</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {skills.map((skill) => (
-            <div key={skill._id} className="glass-card relative overflow-hidden before:absolute before:top-0 before:left-0 before:right-0 before:h-[3px] before:bg-primary-gradient before:scale-x-0 before:transition-transform before:duration-300 hover:before:scale-x-100 flex flex-col items-center gap-4 group">
-              <div className="w-16 h-16 rounded-full bg-[rgba(255,255,255,0.05)] flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(102,126,234,0.1)] group-hover:shadow-[0_0_20px_rgba(102,126,234,0.3)]">
+            <div key={skill._id} className="bg-surface-dark border border-border-card rounded-2xl p-6 flex flex-col items-center gap-4 hover:border-primary hover:bg-surface-dark transition-all group">
+              <div className="w-16 h-16 rounded-full bg-surface-dark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(102,126,234,0.1)] group-hover:shadow-[0_0_20px_rgba(102,126,234,0.3)]">
                 <span className="material-symbols-outlined text-3xl text-primary">{skill.icon}</span>
               </div>
               <div className="text-center w-full">
