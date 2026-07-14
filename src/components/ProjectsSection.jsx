@@ -74,7 +74,7 @@ export default async function ProjectsSection() {
                 <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-gray-400 text-sm mb-4 line-clamp-2">
+                <p className="text-gray-400 text-sm mb-4">
                   {project.summary}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
