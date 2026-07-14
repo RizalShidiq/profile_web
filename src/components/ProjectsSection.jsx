@@ -51,7 +51,7 @@ export default async function ProjectsSection() {
           <h2 className="section-title-design mb-16">Recent Projects</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <div key={project._id || index} className="group glass-card p-0 overflow-hidden">
+            <div key={project._id || index} className="group bg-surface-dark rounded-2xl overflow-hidden border border-border-card hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
               <div className="relative h-48 overflow-hidden">
                 <div
                   className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"

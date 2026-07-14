@@ -21,7 +21,7 @@ export default function BlogClient({ posts }) {
     <>
       <div className="grid md:grid-cols-3 gap-8">
         {posts.map((post, index) => (
-          <div key={post._id || index} className="group glass-card p-0 overflow-hidden flex flex-col cursor-pointer">
+          <div key={post._id || index} className="group bg-surface-dark rounded-2xl overflow-hidden border border-border-card hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 flex flex-col cursor-pointer">
             <div 
               className="block relative h-48 overflow-hidden cursor-pointer"
               onClick={() => setSelectedPost(post)}
@@ -72,7 +72,7 @@ export default function BlogClient({ posts }) {
             className="absolute inset-0 cursor-pointer"
             onClick={closeModal}
           ></div>
-          <div className="relative w-full max-w-3xl max-h-[90vh] glass-card p-0 flex flex-col">
+          <div className="relative w-full max-w-3xl max-h-[90vh] bg-surface-dark border border-border-card rounded-2xl flex flex-col shadow-2xl shadow-primary/10">
             {/* Close Button */}
             <button 
               onClick={closeModal}
