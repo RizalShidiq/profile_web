@@ -34,13 +34,6 @@ export default async function HeroSection() {
           </div>
         </div>
         
-        <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-card-bg border border-card-border text-xs font-medium text-primary uppercase tracking-wider backdrop-blur-md mx-auto">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-          </span>
-          Available for work
-        </div>
         
         <h1 className="hero-title">{data.name}</h1>
         <p className="hero-subtitle">{data.role}</p>
