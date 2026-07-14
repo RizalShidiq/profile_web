@@ -57,29 +57,17 @@ export default async function ProjectsSection() {
                   className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
                   style={{ backgroundImage: `url(${project.coverImage})` }}
                 ></div>
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
-                  <div className="flex items-center gap-4">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center flex-1 gap-2 py-2 bg-primary-gradient text-white rounded-lg font-bold text-sm hover:bg-opacity-90 transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-sm">visibility</span> View Demo
-                      </a>
-                    )}
-                    {project.repoUrl && (
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center flex-1 gap-2 py-2 bg-transparent border border-border-card text-white rounded-lg font-bold text-sm hover:border-primary hover:text-primary transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-sm">code</span> View Code
-                      </a>
-                    )}
-                  </div>
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                  {project.demoUrl && (
+                    <a className="w-12 h-12 bg-primary rounded-full text-white hover:scale-110 transition-transform flex items-center justify-center shadow-lg" href={project.demoUrl} target="_blank" rel="noopener noreferrer" title="View Demo">
+                      <span className="material-symbols-outlined text-xl">visibility</span>
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a className="w-12 h-12 bg-surface-dark border border-border-card rounded-full text-white hover:border-primary hover:text-primary hover:scale-110 transition-all flex items-center justify-center shadow-lg" href={project.repoUrl} target="_blank" rel="noopener noreferrer" title="View Code">
+                      <span className="material-symbols-outlined text-xl">code</span>
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="p-6">
