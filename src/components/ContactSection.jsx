@@ -1,17 +1,50 @@
-export default function ContactSection() {
+import { client } from "@/sanity/client";
+
+export default async function ContactSection() {
+  let contact = null;
+  try {
+    contact = await client.fetch(
+      `*[_type == "contact"][0]{
+        contactHeading,
+        contactDescription,
+        email,
+        githubUrl,
+        githubUsername,
+        linkedinUrl,
+        linkedinLabel,
+        instagramUrl,
+        instagramUsername
+      }`
+    );
+  } catch (error) {
+    console.error("Sanity fetch error:", error.message);
+  }
+
+  const data = {
+    contactHeading: contact?.contactHeading || "Let's Work Together",
+    contactDescription: contact?.contactDescription || "I'm currently open to new opportunities. Whether you have a project proposal or just want to say hi, feel free to connect with me!",
+    email: contact?.email || "rzl.nas247@gmail.com",
+    githubUrl: contact?.githubUrl || "https://github.com/RizalShidiq",
+    githubUsername: contact?.githubUsername || "RizalShidiq",
+    linkedinUrl: contact?.linkedinUrl || "https://www.linkedin.com/in/rizal-shidiq/",
+    linkedinLabel: contact?.linkedinLabel || "Let's connect!",
+    instagramUrl: contact?.instagramUrl || "https://www.instagram.com/rizalshidiq/",
+    instagramUsername: contact?.instagramUsername || "@rizalshidiq",
+  };
+
   return (
     <section className="py-24 px-6 relative overflow-hidden" id="contact">
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="section-title-design mb-6">Let&apos;s Work Together</h2>
+        <h2 className="section-title-design mb-6">{data.contactHeading}</h2>
         <p className="text-gray-400 mb-12 max-w-2xl mx-auto text-lg">
-          I&apos;m currently open to new opportunities. Whether you have a project proposal or just want to say hi, feel free to connect with me!
+          {data.contactDescription}
         </p>
 
-        <div className="grid sm:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
           {/* Email Card */}
           <a
-            href="mailto:rzl.nas247@gmail.com"
+            href={`mailto:${data.email}`}
             className="group bg-surface-dark p-8 rounded-3xl border border-border-card hover:border-primary transition-all hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10 flex flex-col items-center gap-4"
           >
             <div className="w-16 h-16 rounded-full bg-surface-dark flex items-center justify-center border border-border-card group-hover:bg-primary group-hover:text-[#0f0f1e] text-white transition-colors">
@@ -19,13 +52,13 @@ export default function ContactSection() {
             </div>
             <div>
               <h4 className="text-white font-bold mb-1">Email</h4>
-              <p className="text-gray-400 text-sm group-hover:text-gray-300">rzl.nas247@gmail.com</p>
+              <p className="text-gray-400 text-sm group-hover:text-gray-300">{data.email}</p>
             </div>
           </a>
 
           {/* GitHub Card */}
           <a
-            href="https://github.com/RizalShidiq"
+            href={data.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group bg-surface-dark p-8 rounded-3xl border border-border-card hover:border-primary transition-all hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10 flex flex-col items-center gap-4"
@@ -37,13 +70,13 @@ export default function ContactSection() {
             </div>
             <div>
               <h4 className="text-white font-bold mb-1">GitHub</h4>
-              <p className="text-gray-400 text-sm group-hover:text-gray-300">RizalShidiq</p>
+              <p className="text-gray-400 text-sm group-hover:text-gray-300">{data.githubUsername}</p>
             </div>
           </a>
 
           {/* LinkedIn Card */}
           <a
-            href="https://www.linkedin.com/in/rizal-shidiq/"
+            href={data.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group bg-surface-dark p-8 rounded-3xl border border-border-card hover:border-primary transition-all hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10 flex flex-col items-center gap-4"
@@ -55,7 +88,25 @@ export default function ContactSection() {
             </div>
             <div>
               <h4 className="text-white font-bold mb-1">LinkedIn</h4>
-              <p className="text-gray-400 text-sm group-hover:text-gray-300">Let&apos;s connect!</p>
+              <p className="text-gray-400 text-sm group-hover:text-gray-300">{data.linkedinLabel}</p>
+            </div>
+          </a>
+
+          {/* Instagram Card */}
+          <a
+            href={data.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-surface-dark p-8 rounded-3xl border border-border-card hover:border-primary transition-all hover:-translate-y-2 hover:shadow-lg hover:shadow-primary/10 flex flex-col items-center gap-4"
+          >
+            <div className="w-16 h-16 rounded-full bg-surface-dark flex items-center justify-center border border-border-card group-hover:bg-primary group-hover:text-[#0f0f1e] text-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </div>
+            <div>
+              <h4 className="text-white font-bold mb-1">Instagram</h4>
+              <p className="text-gray-400 text-sm group-hover:text-gray-300">{data.instagramUsername}</p>
             </div>
           </a>
         </div>

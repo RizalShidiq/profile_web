@@ -9,7 +9,7 @@ export default async function SkillsSection() {
         name,
         icon,
         percentage
-      }`
+      }`,
     );
   } catch (error) {
     console.error("Sanity fetch error:", error.message);
@@ -27,10 +27,13 @@ export default async function SkillsSection() {
   return (
     <section className="py-20 px-6" id="skills">
       <div className="max-w-5xl mx-auto">
-          <h2 className="section-title-design mb-16">Technologies I Use</h2>
+        <h2 className="section-title-design mb-16">Skills & Tools</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {skills.map((skill) => (
-            <div key={skill._id} className="bg-surface-dark border border-border-card rounded-2xl p-6 flex flex-col items-center gap-4 hover:border-primary hover:bg-surface-dark transition-all group">
+            <div
+              key={skill._id}
+              className="bg-surface-dark border border-border-card rounded-2xl p-6 flex flex-col items-center gap-4 hover:border-primary hover:bg-surface-dark transition-all group"
+            >
               <div className="w-16 h-16 rounded-full bg-surface-dark flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(102,126,234,0.1)] group-hover:shadow-[0_0_20px_rgba(102,126,234,0.3)]">
                 <span className="material-symbols-outlined text-3xl text-primary">{skill.icon}</span>
               </div>

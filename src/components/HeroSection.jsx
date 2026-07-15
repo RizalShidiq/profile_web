@@ -1,10 +1,10 @@
 import { client } from "@/sanity/client";
 
 export default async function HeroSection() {
-  let profile = null;
+  let hero = null;
   try {
-    profile = await client.fetch(
-      `*[_type == "profile"][0]{ 
+    hero = await client.fetch(
+      `*[_type == "hero"][0]{ 
         name, 
         role, 
         "heroImage": heroImage.asset->url, 
@@ -16,10 +16,10 @@ export default async function HeroSection() {
   }
 
   const data = {
-    name: profile?.name || "Rizal Nur Afifuddin Shidiq",
-    role: profile?.role || "Web Developer",
-    heroImage: profile?.heroImage || "/img/1.jpg",
-    cvUrl: profile?.cvUrl || "#"
+    name: hero?.name || "Rizal Nur Afifuddin Shidiq",
+    role: hero?.role || "Web Developer",
+    heroImage: hero?.heroImage || "/img/1.jpg",
+    cvUrl: hero?.cvUrl || "#"
   };
 
   return (
