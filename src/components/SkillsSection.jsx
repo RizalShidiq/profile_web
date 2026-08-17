@@ -1,28 +1,7 @@
-import { client } from "@/sanity/client";
+import { getSkillsData } from "@/services/portfolioService";
 
 export default async function SkillsSection() {
-  let skills = [];
-  try {
-    skills = await client.fetch(
-      `*[_type == "skill"] | order(order asc){
-        _id,
-        name,
-        icon,
-        percentage
-      }`,
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  if (!skills || skills.length === 0) {
-    skills = [
-      { _id: "1", name: "HTML & CSS", icon: "html", percentage: 95 },
-      { _id: "2", name: "JavaScript", icon: "javascript", percentage: 85 },
-      { _id: "3", name: "React / Next.js", icon: "code_blocks", percentage: 80 },
-      { _id: "4", name: "UI/UX Design", icon: "brush", percentage: 75 },
-    ];
-  }
+  const skills = await getSkillsData();
 
   return (
     <section className="py-20 px-6" id="skills">

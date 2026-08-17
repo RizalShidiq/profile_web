@@ -1,29 +1,10 @@
-import { client } from "@/sanity/client";
+import { getHeroData } from "@/services/portfolioService";
 
 export default async function HeroSection() {
-  let hero = null;
-  try {
-    hero = await client.fetch(
-      `*[_type == "hero"][0]{ 
-        name, 
-        role, 
-        "heroImage": heroImage.asset->url, 
-        "cvUrl": cvFile.asset->url 
-      }`
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  const data = {
-    name: hero?.name || "Rizal Nur Afifuddin Shidiq",
-    role: hero?.role || "Web Developer",
-    heroImage: hero?.heroImage || "/img/1.jpg",
-    cvUrl: hero?.cvUrl || "#"
-  };
+  const data = await getHeroData();
 
   return (
-    <section className="hero-section relative z-10" id="home" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <section className="hero-section relative z-10 min-h-screen flex flex-col justify-center" id="home">
       <div className="container mx-auto px-6">
         <div className="profile-image-wrapper">
           <div className="profile-image">
@@ -33,7 +14,6 @@ export default async function HeroSection() {
             ></div>
           </div>
         </div>
-        
         
         <h1 className="hero-title">{data.name}</h1>
         <p className="hero-subtitle">{data.role}</p>

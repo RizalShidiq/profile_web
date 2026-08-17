@@ -1,36 +1,7 @@
-import { client } from "@/sanity/client";
+import { getContactData } from "@/services/portfolioService";
 
 export default async function ContactSection() {
-  let contact = null;
-  try {
-    contact = await client.fetch(
-      `*[_type == "contact"][0]{
-        contactHeading,
-        contactDescription,
-        email,
-        githubUrl,
-        githubUsername,
-        linkedinUrl,
-        linkedinLabel,
-        instagramUrl,
-        instagramUsername
-      }`
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  const data = {
-    contactHeading: contact?.contactHeading || "Let's Work Together",
-    contactDescription: contact?.contactDescription || "I'm currently open to new opportunities. Whether you have a project proposal or just want to say hi, feel free to connect with me!",
-    email: contact?.email || "rzl.nas247@gmail.com",
-    githubUrl: contact?.githubUrl || "https://github.com/RizalShidiq",
-    githubUsername: contact?.githubUsername || "RizalShidiq",
-    linkedinUrl: contact?.linkedinUrl || "https://www.linkedin.com/in/rizal-shidiq/",
-    linkedinLabel: contact?.linkedinLabel || "Let's connect!",
-    instagramUrl: contact?.instagramUrl || "https://www.instagram.com/rizalshidiq/",
-    instagramUsername: contact?.instagramUsername || "@rizalshidiq",
-  };
+  const data = await getContactData();
 
   return (
     <section className="py-24 px-6 relative overflow-hidden" id="contact">

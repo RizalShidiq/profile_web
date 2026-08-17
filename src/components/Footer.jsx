@@ -1,22 +1,7 @@
-import { client } from "@/sanity/client";
+import { getFooterData } from "@/services/portfolioService";
 
 export default async function Footer() {
-  let footer = null;
-  try {
-    footer = await client.fetch(
-      `*[_type == "footer"][0]{
-        brandName,
-        copyrightText
-      }`
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  const data = {
-    brandName: footer?.brandName || "Rizal Nur Afifuddin Shidiq",
-    copyrightText: footer?.copyrightText || "All rights reserved.",
-  };
+  const data = await getFooterData();
 
   return (
     <footer className="bg-surface-dark border-t border-border-card py-8 px-6">
@@ -25,7 +10,9 @@ export default async function Footer() {
           <span className="material-symbols-outlined text-primary text-2xl">code</span>
           <span className="text-white font-bold text-lg">{data.brandName}</span>
         </div>
-        <div className="text-gray-500 text-sm">© {new Date().getFullYear()} {data.brandName}. {data.copyrightText}</div>
+        <div className="text-gray-500 text-sm">
+          © {new Date().getFullYear()} {data.brandName}. {data.copyrightText}
+        </div>
       </div>
     </footer>
   );

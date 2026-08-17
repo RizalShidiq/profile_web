@@ -1,54 +1,12 @@
-import { client } from "@/sanity/client";
+import { getProjectsData } from "@/services/portfolioService";
 
 export default async function ProjectsSection() {
-  let projects = [];
-  
-  try {
-    // Fetch 3 most recent projects from Sanity
-    projects = await client.fetch(
-      `*[_type == "project"] | order(_createdAt desc)[0...3]{
-        _id,
-        title,
-        "slug": slug.current,
-        "coverImage": coverImage.asset->url,
-        summary,
-        techStack,
-        demoUrl,
-        repoUrl
-      }`
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  // Fallback data if Sanity is not yet configured or returns empty
-  if (!projects || projects.length === 0) {
-    projects = [
-      {
-        _id: "1",
-        title: "E-Commerce Dashboard",
-        summary: "A modern admin dashboard for an e-commerce platform.",
-        coverImage: "/img/1.jpg",
-        techStack: ["Next.js", "Tailwind CSS", "Sanity"],
-        demoUrl: "#",
-        repoUrl: "#"
-      },
-      {
-        _id: "2",
-        title: "AI Image Generator",
-        summary: "Web app that generates images using OpenAI API.",
-        coverImage: "/img/1.jpg",
-        techStack: ["React", "Node.js", "OpenAI"],
-        demoUrl: "#",
-        repoUrl: "#"
-      }
-    ];
-  }
+  const projects = await getProjectsData(3);
 
   return (
     <section className="py-20 px-6 relative" id="projects">
       <div className="max-w-6xl mx-auto">
-          <h2 className="section-title-design mb-16">Recent Projects</h2>
+        <h2 className="section-title-design mb-16">Recent Projects</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <div key={project._id || index} className="group bg-surface-dark rounded-2xl overflow-hidden border border-border-card hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">

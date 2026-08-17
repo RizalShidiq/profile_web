@@ -1,24 +1,7 @@
-import { client } from "@/sanity/client";
+import { getAboutData } from "@/services/portfolioService";
 
 export default async function AboutSection() {
-  let about = null;
-  try {
-    about = await client.fetch(
-      `*[_type == "about"][0]{ 
-        "aboutImage": aboutImage.asset->url, 
-        aboutDescription1, 
-        aboutDescription2 
-      }`
-    );
-  } catch (error) {
-    console.error("Sanity fetch error:", error.message);
-  }
-
-  const data = {
-    aboutImage: about?.aboutImage || "https://lh3.googleusercontent.com/aida-public/AB6AXuDctr6jjJNqOyw2s53e8IM9hfGLjhM0XIVmpzQ0E_dWfTkrbkoydVVzbeSkWJ7eiZ4BYltboa37_1BqPWGg0wIqBO6mNZ0KyTDU0smgM1Y8ptAZM-kRaavaizxBkLZVbaBWEvb6XGnp25m_mbQidvoUL37-YOVE0rwlu3soydfGw2ytGEuldTiErRgX-y3C0LrqlfRAJ2AMYvs4e_fNEGi3vBV_OsHx7_-Mm7-HuhKl0_g5JwUs5wDx3tfINxIXIBpAdbIs2VZs6Zcy",
-    aboutDescription1: about?.aboutDescription1 || "I am a passionate web developer with 5 years of experience creating seamless user interfaces. My journey began with a curiosity for how things work on the internet, which quickly turned into a career obsession.",
-    aboutDescription2: about?.aboutDescription2 || "I specialize in front-end development but love diving into back-end logic. When I'm not coding, I'm exploring new design trends or hiking in the mountains."
-  };
+  const data = await getAboutData();
 
   return (
     <section className="py-20 px-6 relative" id="about">
