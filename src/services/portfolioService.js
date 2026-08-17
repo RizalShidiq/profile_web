@@ -112,29 +112,68 @@ export async function getSkillsData() {
 }
 
 /**
- * Fetch Recent Projects from Sanity CMS with fallback
+ * Fetch Recent Projects live from GitHub REST API with fallback
  */
-export async function getProjectsData(limit = 3) {
+export async function getProjectsData(limit = 6) {
+  const username = "RizalShidiq";
+
   try {
-    const projects = await client.fetch(
-      `*[_type == "project"] | order(_createdAt desc)[0...${limit}]{
-        _id,
-        title,
-        "slug": slug.current,
-        "coverImage": coverImage.asset->url,
-        summary,
-        techStack,
-        demoUrl,
-        repoUrl
-      }`
+    const res = await fetch(
+      `https://api.github.com/users/${username}/repos?sort=updated&per_page=20`,
+      {
+        headers: {
+          Accept: "application/vnd.github.v3+json",
+          "User-Agent": "Portfolio-App",
+        },
+        next: { revalidate: 3600 }, // Revalidate every 1 hour (ISR)
+      }
     );
 
-    if (projects && projects.length > 0) {
-      return projects;
+    if (!res.ok) {
+      throw new Error(`GitHub API returned status ${res.status}`);
     }
+
+    const repos = await res.json();
+
+    if (Array.isArray(repos)) {
+      // Filter out forks and user profile readme repo
+      const validRepos = repos
+        .filter((r) => !r.fork && r.name.toLowerCase() !== username.toLowerCase())
+        .slice(0, limit);
+
+      if (validRepos.length > 0) {
+        return validRepos.map((repo) => {
+          // Format repository name for clean title (e.g. laptop-advisor-ai -> Laptop Advisor AI)
+          const formattedTitle = repo.name
+            .replace(/[-_]/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+
+          // Description or clean fallback
+          const summary =
+            repo.description ||
+            `Open source project on GitHub built with ${repo.language || "modern web technologies"}.`;
+
+          return {
+            _id: String(repo.id),
+            title: formattedTitle,
+            summary: summary,
+            coverImage: `https://opengraph.githubassets.com/1/${username}/${repo.name}`,
+            techStack: [repo.language, ...(repo.topics || [])].filter(Boolean),
+            demoUrl:
+              repo.homepage && repo.homepage.startsWith("http")
+                ? repo.homepage
+                : null,
+            repoUrl: repo.html_url,
+            stars: repo.stargazers_count,
+            forks: repo.forks_count,
+          };
+        });
+      }
+    }
+
     return DEFAULT_PROJECTS;
   } catch (error) {
-    console.error("Error fetching Projects data:", error.message);
+    console.error("Error fetching live GitHub repos:", error.message);
     return DEFAULT_PROJECTS;
   }
 }
