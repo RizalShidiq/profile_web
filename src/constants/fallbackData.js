@@ -15,10 +15,10 @@ export const DEFAULT_ABOUT = {
 };
 
 export const DEFAULT_SKILLS = [
-  { _id: "1", name: "HTML & CSS", icon: "html" },
-  { _id: "2", name: "JavaScript", icon: "javascript" },
-  { _id: "3", name: "React / Next.js", icon: "code_blocks" },
-  { _id: "4", name: "UI/UX Design", icon: "brush" },
+  { _id: "1", name: "HTML & CSS" },
+  { _id: "2", name: "JavaScript" },
+  { _id: "3", name: "React / Next.js" },
+  { _id: "4", name: "UI/UX Design" },
 ];
 
 export const DEFAULT_PROJECTS = [

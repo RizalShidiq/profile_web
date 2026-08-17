@@ -66,8 +66,7 @@ export async function getSkillsData() {
     const skills = await client.fetch(
       `*[_type == "skill"] | order(order asc){
         _id,
-        name,
-        icon
+        name
       }`
     );
 

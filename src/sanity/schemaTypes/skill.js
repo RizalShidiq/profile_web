@@ -10,13 +10,6 @@ const skillSchema = {
       validation: (Rule) => Rule.required(),
     },
     {
-      name: 'icon',
-      title: 'Google Material Icon Name',
-      description: 'Find icon names at https://fonts.google.com/icons (e.g. "html", "javascript", "code_blocks")',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
-    },
-    {
       name: 'order',
       title: 'Display Order',
       type: 'number',
@@ -27,13 +20,11 @@ const skillSchema = {
   preview: {
     select: {
       title: 'name',
-      subtitle: 'icon',
     },
     prepare(selection) {
-      const {title, subtitle} = selection;
+      const {title} = selection;
       return {
         title: title,
-        subtitle: subtitle ? `Icon: ${subtitle}` : undefined,
       };
     }
   }
