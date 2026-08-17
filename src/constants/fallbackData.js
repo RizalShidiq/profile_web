@@ -42,69 +42,6 @@ export const DEFAULT_PROJECTS = [
   },
 ];
 
-export const DEFAULT_BLOG_POSTS = [
-  {
-    _id: "1",
-    title: "Building Modern Interfaces with Next.js",
-    slug: "building-modern-interfaces-nextjs",
-    mainImage:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    publishedAt: "2024-05-12T08:00:00Z",
-    body: [
-      {
-        _type: "block",
-        style: "normal",
-        children: [
-          {
-            _type: "span",
-            text: "This is a dummy content paragraph to demonstrate the blog modal. You can add real content by logging into the Sanity Studio. Our rich text editor supports headings, bold text, lists, and links out of the box.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    _id: "2",
-    title: "Why Tailwind CSS is My Go-To Framework",
-    slug: "why-tailwind-css-go-to-framework",
-    mainImage:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    publishedAt: "2024-04-20T10:30:00Z",
-    body: [
-      {
-        _type: "block",
-        style: "normal",
-        children: [
-          {
-            _type: "span",
-            text: "This is a dummy content paragraph to demonstrate the blog modal. You can add real content by logging into the Sanity Studio. Our rich text editor supports headings, bold text, lists, and links out of the box.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    _id: "3",
-    title: "The Future of Web Development in 2025",
-    slug: "future-web-development-2025",
-    mainImage:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    publishedAt: "2024-03-15T09:15:00Z",
-    body: [
-      {
-        _type: "block",
-        style: "normal",
-        children: [
-          {
-            _type: "span",
-            text: "This is a dummy content paragraph to demonstrate the blog modal. You can add real content by logging into the Sanity Studio. Our rich text editor supports headings, bold text, lists, and links out of the box.",
-          },
-        ],
-      },
-    ],
-  },
-];
-
 export const DEFAULT_CONTACT = {
   contactHeading: "Let's Work Together",
   contactDescription:

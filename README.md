@@ -6,7 +6,7 @@
 [![Sanity CMS](https://img.shields.io/badge/Sanity-6.4-f03e2f?style=flat&logo=sanity)](https://www.sanity.io/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-A modern, dynamic, and fully CMS-driven personal portfolio website. Built with Next.js App Router, Tailwind CSS v4, and Sanity Headless CMS to showcase projects, technical skills, articles, and contact information with a sleek dark glassmorphism design.
+A modern, dynamic, and fully CMS-driven personal portfolio website. Built with Next.js App Router, Tailwind CSS v4, and Sanity Headless CMS to showcase projects, technical skills, and contact information with a sleek dark glassmorphism design.
 
 ---
 
@@ -35,7 +35,6 @@ A modern, dynamic, and fully CMS-driven personal portfolio website. Built with N
 - **🛡️ High Resilience (Fallback Architecture)**: Built-in local fallback data ensuring the website remains fully operational even if the CMS is offline.
 - **📱 Fully Responsive**: Fluid layouts optimized for mobile, tablet, and wide desktop screens.
 - **🔍 Active ScrollSpy Navigation**: Sticky navbar with automatic active section highlighting and responsive mobile menu.
-- **📖 In-Page Article Modal Reader**: Read full blog articles directly on the page via an accessible rich-text modal without page reload.
 - **🧩 Clean Code Architecture**: Decoupled service layer (`portfolioService.js`) and centralized fallback constants.
 
 ---
@@ -48,7 +47,6 @@ A modern, dynamic, and fully CMS-driven personal portfolio website. Built with N
 | **UI Library** | [React 19](https://react.dev/) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) (CSS `@theme` Tokens) |
 | **Headless CMS** | [Sanity v6](https://www.sanity.io/) & [`next-sanity`](https://github.com/sanity-io/next-sanity) |
-| **Rich Text Rendering** | `@portabletext/react` |
 | **Icons & Typography** | Google Material Symbols, Spline Sans Font |
 | **Linter** | [ESLint v9](https://eslint.org/) |
 
@@ -67,8 +65,6 @@ profile-web/
 │   │   └── studio/             # Embedded Sanity Studio route (/studio)
 │   ├── components/             # Reusable UI Components
 │   │   ├── AboutSection.jsx    # About me section
-│   │   ├── BlogClient.jsx      # Interactive blog cards & modal viewer
-│   │   ├── BlogSection.jsx     # Blog container (Server Component)
 │   │   ├── ContactSection.jsx  # Social links & contact card grid
 │   │   ├── Footer.jsx          # Dynamic footer
 │   │   ├── HeroSection.jsx     # Hero banner with avatar & CV download
@@ -80,7 +76,7 @@ profile-web/
 │   ├── sanity/
 │   │   ├── client.js           # Sanity client configuration
 │   │   ├── sanity.config.js    # Sanity Studio configuration
-│   │   └── schemaTypes/        # Schemas (hero, about, skill, project, post, contact, footer)
+│   │   └── schemaTypes/        # Schemas (hero, about, skill, project, contact, footer)
 │   └── services/
 │       └── portfolioService.js # Data-fetching service layer with fallback resilience
 ├── .env.local                  # Local environment variables
@@ -142,7 +138,6 @@ This project features an **Embedded Sanity Studio**.
    - **About**: Profile portrait, background descriptions.
    - **Skills**: List of technical skills, icons, and proficiency percentages.
    - **Projects**: Portfolio items with tech stacks, summaries, demo & repo links.
-   - **Posts**: Blog articles with cover images and PortableText rich content.
    - **Contact**: Social URLs (GitHub, LinkedIn, Instagram) and email address.
    - **Footer**: Brand name and copyright statement.
 

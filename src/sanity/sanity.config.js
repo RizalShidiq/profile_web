@@ -42,7 +42,6 @@ export default defineConfig({
             // --- Collections ---
             S.documentTypeListItem('project').title('Projects'),
             S.documentTypeListItem('skill').title('Skills'),
-            S.documentTypeListItem('post').title('Blog Posts'),
           ]),
     }),
   ],

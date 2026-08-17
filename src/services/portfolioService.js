@@ -4,7 +4,6 @@ import {
   DEFAULT_ABOUT,
   DEFAULT_SKILLS,
   DEFAULT_PROJECTS,
-  DEFAULT_BLOG_POSTS,
   DEFAULT_CONTACT,
   DEFAULT_FOOTER,
 } from "@/constants/fallbackData";
@@ -108,32 +107,6 @@ export async function getProjectsData(limit = 3) {
   } catch (error) {
     console.error("Error fetching Projects data:", error.message);
     return DEFAULT_PROJECTS;
-  }
-}
-
-/**
- * Fetch Blog Posts from Sanity CMS with fallback
- */
-export async function getBlogPostsData(limit = 3) {
-  try {
-    const posts = await client.fetch(
-      `*[_type == "post"] | order(publishedAt desc)[0...${limit}]{
-        _id,
-        title,
-        "slug": slug.current,
-        "mainImage": mainImage.asset->url,
-        publishedAt,
-        body
-      }`
-    );
-
-    if (posts && posts.length > 0) {
-      return posts;
-    }
-    return DEFAULT_BLOG_POSTS;
-  } catch (error) {
-    console.error("Error fetching Blog Posts data:", error.message);
-    return DEFAULT_BLOG_POSTS;
   }
 }
 
