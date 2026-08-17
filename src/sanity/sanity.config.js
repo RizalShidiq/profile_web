@@ -40,6 +40,7 @@ export default defineConfig({
               ),
             S.divider(),
             // --- Collections ---
+            S.documentTypeListItem('experience').title('Work Experience'),
             S.documentTypeListItem('project').title('Projects'),
             S.documentTypeListItem('skill').title('Skills'),
           ]),

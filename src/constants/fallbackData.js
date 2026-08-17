@@ -1,6 +1,6 @@
 export const DEFAULT_HERO = {
   name: "Rizal Nur Afifuddin Shidiq",
-  role: "Web Developer",
+  role: "Web & AI Developer",
   heroImage: "/img/1.jpg",
   cvUrl: "#",
 };
@@ -9,16 +9,50 @@ export const DEFAULT_ABOUT = {
   aboutImage:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuDctr6jjJNqOyw2s53e8IM9hfGLjhM0XIVmpzQ0E_dWfTkrbkoydVVzbeSkWJ7eiZ4BYltboa37_1BqPWGg0wIqBO6mNZ0KyTDU0smgM1Y8ptAZM-kRaavaizxBkLZVbaBWEvb6XGnp25m_mbQidvoUL37-YOVE0rwlu3soydfGw2ytGEuldTiErRgX-y3C0LrqlfRAJ2AMYvs4e_fNEGi3vBV_OsHx7_-Mm7-HuhKl0_g5JwUs5wDx3tfINxIXIBpAdbIs2VZs6Zcy",
   aboutDescription1:
-    "I am a passionate web developer with 5 years of experience creating seamless user interfaces. My journey began with a curiosity for how things work on the internet, which quickly turned into a career obsession.",
+    "Passionate Web & AI Developer with an Informatics Engineering background (GPA 3.91/4.00) and enterprise internship experience at IT Strategy & Architecture Division, PT Bank Negara Indonesia (Persero) Tbk.",
   aboutDescription2:
-    "I specialize in front-end development but love diving into back-end logic. When I'm not coding, I'm exploring new design trends or hiking in the mountains.",
+    "Skilled in developing modern, responsive web interfaces with HTML, CSS, JavaScript (React.js, Vue.js, Next.js, Tailwind CSS), backend services (Node.js), and Python-based AI modules with a strong commitment to clean architecture, microservices, and software quality assurance. Nominated internationally at the 24th APICTA Awards in Kaohsiung, Taiwan.",
 };
 
+export const DEFAULT_EXPERIENCE = [
+  {
+    _id: "1",
+    role: "IT Strategy & Architecture Intern",
+    company: "PT. Bank Negara Indonesia (Persero) Tbk.",
+    period: "April 2026 – Present",
+    location: "Jakarta, Indonesia",
+    description:
+      "Implemented Software Testing Life Cycle (STLC) for the DigiMS Enhancement project (P24105) based on enterprise microservices architecture and Oracle DB.",
+    highlights: [
+      "Designed comprehensive Flow Test Cases matrices (positive & negative testing) for Debit Card Module, Photo Card Module, and New CMS Instant Card API integration.",
+      "Executed SIT environment testing validating UI workflows, cross-service REST API integrations, and Stored Procedures with a 100% Pass Rate.",
+      "Managed defect tracking and verification using ICC Delivery Form (ICC_DF) on BNI GitLab to resolve critical functional defects.",
+      "Conducted Regression Testing ensuring system stability across KCU/KCP branch levels without regression bugs prior to production release.",
+    ],
+    technologies: [
+      "Microservices",
+      "REST API",
+      "Oracle DB",
+      "GitLab",
+      "STLC",
+      "SIT Testing",
+    ],
+  },
+];
+
 export const DEFAULT_SKILLS = [
-  { _id: "1", name: "HTML & CSS" },
-  { _id: "2", name: "JavaScript" },
-  { _id: "3", name: "React / Next.js" },
-  { _id: "4", name: "UI/UX Design" },
+  { _id: "1", name: "React.js / Next.js" },
+  { _id: "2", name: "Vue.js" },
+  { _id: "3", name: "JavaScript (ES6+)" },
+  { _id: "4", name: "Node.js" },
+  { _id: "5", name: "Tailwind CSS" },
+  { _id: "6", name: "HTML5 & CSS3" },
+  { _id: "7", name: "Python & AI Integration" },
+  { _id: "8", name: "RESTful APIs" },
+  { _id: "9", name: "Software QA & Testing" },
+  { _id: "10", name: "Git & GitHub" },
+  { _id: "11", name: "Postman" },
+  { _id: "12", name: "Oracle DB / SQL" },
 ];
 
 export const DEFAULT_PROJECTS = [

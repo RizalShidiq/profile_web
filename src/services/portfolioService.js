@@ -2,6 +2,7 @@ import { client } from "@/sanity/client";
 import {
   DEFAULT_HERO,
   DEFAULT_ABOUT,
+  DEFAULT_EXPERIENCE,
   DEFAULT_SKILLS,
   DEFAULT_PROJECTS,
   DEFAULT_CONTACT,
@@ -49,12 +50,42 @@ export async function getAboutData() {
 
     return {
       aboutImage: about?.aboutImage || DEFAULT_ABOUT.aboutImage,
-      aboutDescription1: about?.aboutDescription1 || DEFAULT_ABOUT.aboutDescription1,
-      aboutDescription2: about?.aboutDescription2 || DEFAULT_ABOUT.aboutDescription2,
+      aboutDescription1:
+        about?.aboutDescription1 || DEFAULT_ABOUT.aboutDescription1,
+      aboutDescription2:
+        about?.aboutDescription2 || DEFAULT_ABOUT.aboutDescription2,
     };
   } catch (error) {
     console.error("Error fetching About data:", error.message);
     return DEFAULT_ABOUT;
+  }
+}
+
+/**
+ * Fetch Work Experience from Sanity CMS with fallback
+ */
+export async function getExperienceData() {
+  try {
+    const experiences = await client.fetch(
+      `*[_type == "experience"] | order(order asc, _createdAt desc){
+        _id,
+        role,
+        company,
+        period,
+        location,
+        description,
+        highlights,
+        technologies
+      }`
+    );
+
+    if (experiences && experiences.length > 0) {
+      return experiences;
+    }
+    return DEFAULT_EXPERIENCE;
+  } catch (error) {
+    console.error("Error fetching Experience data:", error.message);
+    return DEFAULT_EXPERIENCE;
   }
 }
 

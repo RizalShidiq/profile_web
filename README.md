@@ -66,17 +66,18 @@ profile-web/
 │   ├── components/             # Reusable UI Components
 │   │   ├── AboutSection.jsx    # About me section
 │   │   ├── ContactSection.jsx  # Social links & contact card grid
+│   │   ├── ExperienceSection.jsx # Work experience section
 │   │   ├── Footer.jsx          # Dynamic footer
 │   │   ├── HeroSection.jsx     # Hero banner with avatar & CV download
 │   │   ├── Navbar.jsx          # Glassmorphism navbar with scroll spy
 │   │   ├── ProjectsSection.jsx # Recent projects showcase
-│   │   └── SkillsSection.jsx   # Technical skills with progress bars
+│   │   └── SkillsSection.jsx   # Technical skills labels
 │   ├── constants/
 │   │   └── fallbackData.js     # Centralized default & fallback content
 │   ├── sanity/
 │   │   ├── client.js           # Sanity client configuration
 │   │   ├── sanity.config.js    # Sanity Studio configuration
-│   │   └── schemaTypes/        # Schemas (hero, about, skill, project, contact, footer)
+│   │   └── schemaTypes/        # Schemas (hero, about, experience, skill, project, contact, footer)
 │   └── services/
 │       └── portfolioService.js # Data-fetching service layer with fallback resilience
 ├── .env.local                  # Local environment variables
