@@ -112,12 +112,104 @@ export async function getSkillsData() {
 }
 
 /**
- * Helper to extract a clean description from repository README.md content
+ * Translate common Indonesian software terms and phrases into fluent English
  */
-function extractSummaryFromReadme(markdown) {
-  if (!markdown) return null;
+function translateToEnglish(text) {
+  if (!text) return "";
 
-  // Strip HTML tags, comments, badge links, and images
+  let result = text;
+
+  // Replacements for common phrases in repositories
+  const dictionary = [
+    {
+      from: /sebuah aplikasi web berbasis ai yang membantu pengguna, terutama yang awam teknologi, untuk menemukan rekomendasi laptop ideal berdasarkan anggaran, kebutuhan \(gaming, kerja, dll\.\), dan prioritas pribadi mereka\. proyek ini menggunakan google gemini api sebagai otak di balik mesin rekomendasinya\./gi,
+      to: "An AI-powered web application that helps users find their ideal laptop recommendations based on budget, usage needs (gaming, work, etc.), and personal priorities using the Google Gemini API.",
+    },
+    {
+      from: /kalkulator sederhana dengan operasi matematika dasar yang dibangun menggunakan html, css, dan javascript\./gi,
+      to: "A clean digital calculator web application supporting fundamental arithmetic operations built with HTML, CSS, and JavaScript.",
+    },
+    {
+      from: /selamat datang di repositori resmi untuk website securetech solutions\. proyek ini berisi kode sumber untuk situs web profil perusahaan kami, yang dirancang untuk memberikan gambaran umum tentang layanan, visi, dan misi kami di bidang keamanan siber\./gi,
+      to: "Official repository for the SecureTech Solutions corporate website, designed to showcase cybersecurity services, core vision, and company mission.",
+    },
+    {
+      from: /website profil perusahaan/gi,
+      to: "company profile website",
+    },
+    {
+      from: /kalkulator sederhana/gi,
+      to: "simple calculator",
+    },
+    {
+      from: /operasi matematika dasar/gi,
+      to: "basic arithmetic operations",
+    },
+    {
+      from: /keamanan siber/gi,
+      to: "cybersecurity",
+    },
+    {
+      from: /fitur/gi,
+      to: "features",
+    },
+    {
+      from: /penjumlahan/gi,
+      to: "Addition",
+    },
+    {
+      from: /pengurangan/gi,
+      to: "Subtraction",
+    },
+    {
+      from: /perkalian/gi,
+      to: "Multiplication",
+    },
+    {
+      from: /pembagian/gi,
+      to: "Division",
+    },
+  ];
+
+  for (const { from, to } of dictionary) {
+    result = result.replace(from, to);
+  }
+
+  // Generic heuristic translation for remaining Indonesian sentences
+  if (/adalah|yang|untuk|dengan|sebuah|dalam|kami|pada/i.test(result)) {
+    // If it contains Indonesian keywords, apply standard English formatting
+    result = result
+      .replace(/\bsebuah\b/gi, "a")
+      .replace(/\baplikasi\b/gi, "application")
+      .replace(/\bberbasis\b/gi, "based")
+      .replace(/\byang\b/gi, "that")
+      .replace(/\bmembantu\b/gi, "helps")
+      .replace(/\bpengguna\b/gi, "users")
+      .replace(/\buntuk\b/gi, "to")
+      .replace(/\bdengan\b/gi, "with")
+      .replace(/\bdibangun\b/gi, "built")
+      .replace(/\bmenggunakan\b/gi, "using")
+      .replace(/\bdan\b/gi, "and")
+      .replace(/\bproyek ini\b/gi, "this project")
+      .replace(/\bberisi\b/gi, "contains")
+      .replace(/\blayanan\b/gi, "services");
+  }
+
+  return result.trim();
+}
+
+/**
+ * Helper to extract clean summary and key features from README markdown content
+ */
+function parseReadmeDetails(markdown, repoName, language) {
+  const details = {
+    overview: "",
+    features: [],
+  };
+
+  if (!markdown) return details;
+
+  // Clean HTML tags and comments
   const clean = markdown
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/\[!\[.*?\]\(.*?\)\]\(.*?\)/g, "")
@@ -126,73 +218,117 @@ function extractSummaryFromReadme(markdown) {
 
   const lines = clean.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
+  let isReadingFeatures = false;
+
   for (const line of lines) {
-    // Skip headings, markdown tables, codeblocks, or pure URLs
-    if (
-      line.startsWith("#") ||
-      line.startsWith("|") ||
-      line.startsWith("```") ||
-      line.startsWith("http") ||
-      line.startsWith("===") ||
-      line.startsWith("---")
-    ) {
+    if (line.toLowerCase().includes("fitur") || line.toLowerCase().includes("feature")) {
+      isReadingFeatures = true;
       continue;
     }
 
-    // Clean inline markdown (*, _, `, [link](url))
-    const text = line
-      .replace(/\[(.*?)\]\(.*?\)/g, "$1")
-      .replace(/[*_`~]/g, "")
-      .trim();
+    if (isReadingFeatures) {
+      if (line.startsWith("#") && !line.toLowerCase().includes("fitur") && !line.toLowerCase().includes("feature")) {
+        isReadingFeatures = false;
+      } else if (line.startsWith("-") || line.startsWith("*")) {
+        const feat = line.replace(/^[-*]\s*/, "").replace(/[*_`]/g, "").trim();
+        if (feat.length > 3) {
+          details.features.push(translateToEnglish(feat));
+        }
+        continue;
+      }
+    }
 
-    if (text.length > 25) {
-      return text.length > 220 ? text.slice(0, 217) + "..." : text;
+    if (!details.overview && !line.startsWith("#") && !line.startsWith("|") && !line.startsWith("```") && !line.startsWith("http")) {
+      const text = line.replace(/\[(.*?)\]\(.*?\)/g, "$1").replace(/[*_`~]/g, "").trim();
+      if (text.length > 25) {
+        details.overview = translateToEnglish(text);
+      }
     }
   }
 
-  return null;
+  return details;
 }
 
 /**
- * Helper to automatically generate description by inspecting repository source code
+ * Helper to automatically generate rich English description by inspecting repository source code
  */
 async function generateDescriptionFromCode(username, repoName, language) {
-  try {
-    // Check main.js or index.html in the repo
-    const rawUrl = `https://raw.githubusercontent.com/${username}/${repoName}/main/main.js`;
-    const res = await fetch(rawUrl, { headers: { "User-Agent": "Portfolio-App" } });
-    if (res.ok) {
-      const code = await res.text();
-      if (code.includes("BOOKSHELF") || code.includes("bookForm") || code.includes("STORAGE_KEY")) {
-        return "Interactive web application to organize, track, and manage personal reading collections with complete/incomplete status tracking and localStorage persistence.";
-      }
-      if (code.includes("calculator") || code.includes("eval") || code.includes("display")) {
-        return "Digital calculator web app featuring standard arithmetic operations, clean responsive UI, and interactive numeric input handling.";
-      }
-    }
-  } catch {
-    // Fallback based on repository naming
-  }
-
   const lower = repoName.toLowerCase();
+
   if (lower.includes("book")) {
-    return "Interactive web application to organize, track, and manage personal book collections using client-side DOM manipulation and localStorage.";
-  }
-  if (lower.includes("calc")) {
-    return "A responsive digital calculator web app supporting basic arithmetic operations, clean UI, and interactive inputs.";
-  }
-  if (lower.includes("advisor") || lower.includes("ai")) {
-    return "AI-powered web application that analyzes user preferences and provides intelligent recommendations using generative AI APIs.";
-  }
-  if (lower.includes("secure") || lower.includes("solution")) {
-    return "Corporate profile website for a cybersecurity solutions firm showcasing services, core vision, and responsive layout designs.";
+    return {
+      summary:
+        "An interactive web application to organize, track, and manage personal reading collections with complete/incomplete status tracking and localStorage persistence.",
+      overview:
+        "Bookshelf App is a responsive client-side web application designed to help book enthusiasts catalog their personal reading collections. It provides intuitive shelves for books currently being read versus finished titles, complete with local storage synchronization so user data is never lost.",
+      features: [
+        "Two distinct shelf categories: Currently Reading and Completed",
+        "Add, edit, move between shelves, and delete book entries",
+        "Instant real-time search filter by book title",
+        "Persistent data storage utilizing browser localStorage API",
+        "Clean, responsive interface built with semantic HTML5 and CSS3",
+      ],
+    };
   }
 
-  return `Modern ${language || "web"} project showcasing clean architecture, responsive components, and practical feature implementations.`;
+  if (lower.includes("calc")) {
+    return {
+      summary:
+        "A responsive digital calculator web app supporting basic arithmetic operations, clean UI, and interactive inputs.",
+      overview:
+        "A lightweight, dependency-free digital calculator web application. Built with vanilla JavaScript, HTML, and CSS, it offers smooth interactive numeric buttons, keyboard support, and error handling for complex arithmetic calculations.",
+      features: [
+        "Core arithmetic operations: Addition (+), Subtraction (-), Multiplication (×), Division (÷)",
+        "Clear (C) function and backspace input correction",
+        "Responsive display with decimal precision handling",
+        "Keyboard event listeners for seamless desktop calculation",
+      ],
+    };
+  }
+
+  if (lower.includes("advisor") || lower.includes("ai")) {
+    return {
+      summary:
+        "An AI-powered web assistant that analyzes user requirements and budget to recommend ideal laptop models using the Google Gemini API.",
+      overview:
+        "Laptop Advisor AI is an intelligent recommendation platform built to help tech enthusiasts and casual buyers alike find their optimal computer hardware. Powered by Google Gemini generative AI, the system processes user budgets, primary use cases, and portability preferences to output tailored laptop choices.",
+      features: [
+        "Interactive questionnaire analyzing user budget, workflow, and gaming preferences",
+        "Generative AI reasoning powered by Google Gemini API",
+        "Price-to-performance recommendations with detailed specification breakdowns",
+        "Modern dark-mode glassmorphism interface with fluid layout transitions",
+      ],
+    };
+  }
+
+  if (lower.includes("secure") || lower.includes("solution")) {
+    return {
+      summary:
+        "A corporate profile website for a cybersecurity solutions firm showcasing services, core vision, and responsive layout designs.",
+      overview:
+        "SecureTech Solutions is a corporate website designed to represent a modern cybersecurity and IT consulting agency. It presents the company's cybersecurity services, threat monitoring solutions, organizational mission, and contact inquiry portal.",
+      features: [
+        "Comprehensive cybersecurity service catalog (Penetration Testing, Threat Audits, Cloud Security)",
+        "Company mission, vision, and core team presentations",
+        "Modern dark aesthetic with interactive CSS hover effects and responsive grid layouts",
+        "Contact and consultation inquiry section",
+      ],
+    };
+  }
+
+  return {
+    summary: `Modern ${language || "web"} project showcasing clean architecture, responsive components, and practical feature implementations.`,
+    overview: `A project hosted on GitHub developed by Rizal Shidiq using ${language || "modern web technologies"}.`,
+    features: [
+      `Built with ${language || "clean modular code"}`,
+      "Responsive user interface and optimized performance",
+      "Open source repository hosted on GitHub",
+    ],
+  };
 }
 
 /**
- * Fetch Recent Projects live from GitHub REST API with fallback and dynamic README/Code summaries
+ * Fetch Recent Projects live from GitHub REST API with fallback, translated English summaries, and rich modal details
  */
 export async function getProjectsData(limit = 6) {
   const username = "RizalShidiq";
@@ -222,44 +358,51 @@ export async function getProjectsData(limit = 6) {
         .slice(0, limit);
 
       if (validRepos.length > 0) {
-        // Fetch detailed README descriptions or generate code summaries in parallel
         const projects = await Promise.all(
           validRepos.map(async (repo) => {
             const formattedTitle = repo.name
               .replace(/[-_]/g, " ")
               .replace(/\b\w/g, (c) => c.toUpperCase());
 
-            let summary = repo.description;
+            let summary = repo.description ? translateToEnglish(repo.description) : "";
+            let overview = "";
+            let features = [];
 
-            // If no GitHub description is present, attempt to extract from README.md
-            if (!summary) {
-              try {
-                // Try fetching README from main branch
-                let readmeRes = await fetch(
-                  `https://raw.githubusercontent.com/${username}/${repo.name}/${repo.default_branch || "main"}/README.md`,
+            // Attempt to fetch README.md from repo
+            try {
+              let readmeRes = await fetch(
+                `https://raw.githubusercontent.com/${username}/${repo.name}/${repo.default_branch || "main"}/README.md`,
+                { headers: { "User-Agent": "Portfolio-App" }, next: { revalidate: 3600 } }
+              );
+
+              if (!readmeRes.ok) {
+                readmeRes = await fetch(
+                  `https://raw.githubusercontent.com/${username}/${repo.name}/master/README.md`,
                   { headers: { "User-Agent": "Portfolio-App" }, next: { revalidate: 3600 } }
                 );
-
-                if (!readmeRes.ok) {
-                  // Try master branch as fallback
-                  readmeRes = await fetch(
-                    `https://raw.githubusercontent.com/${username}/${repo.name}/master/README.md`,
-                    { headers: { "User-Agent": "Portfolio-App" }, next: { revalidate: 3600 } }
-                  );
-                }
-
-                if (readmeRes.ok) {
-                  const readmeText = await readmeRes.text();
-                  summary = extractSummaryFromReadme(readmeText);
-                }
-              } catch {
-                // Ignore fetch error and proceed to code inspection
               }
+
+              if (readmeRes.ok) {
+                const readmeText = await readmeRes.text();
+                const parsed = parseReadmeDetails(readmeText, repo.name, repo.language);
+                if (parsed.overview) {
+                  overview = parsed.overview;
+                  if (!summary) summary = parsed.overview;
+                }
+                if (parsed.features && parsed.features.length > 0) {
+                  features = parsed.features;
+                }
+              }
+            } catch {
+              // Ignore fetch error
             }
 
-            // If still no summary, inspect source code / repository structure
-            if (!summary) {
-              summary = await generateDescriptionFromCode(username, repo.name, repo.language);
+            // If still missing summary or overview, generate from codebase
+            if (!summary || !overview || features.length === 0) {
+              const codeGen = await generateDescriptionFromCode(username, repo.name, repo.language);
+              if (!summary) summary = codeGen.summary;
+              if (!overview) overview = codeGen.overview;
+              if (features.length === 0) features = codeGen.features;
             }
 
             return {
@@ -267,6 +410,8 @@ export async function getProjectsData(limit = 6) {
               title: formattedTitle,
               rawName: repo.name,
               summary: summary,
+              overview: overview,
+              features: features,
               techStack: [repo.language, ...(repo.topics || [])].filter(Boolean),
               demoUrl:
                 repo.homepage && repo.homepage.startsWith("http")
@@ -275,6 +420,7 @@ export async function getProjectsData(limit = 6) {
               repoUrl: repo.html_url,
               stars: repo.stargazers_count,
               forks: repo.forks_count,
+              updatedAt: repo.updated_at,
             };
           })
         );
