@@ -17,12 +17,6 @@ const skillSchema = {
       validation: (Rule) => Rule.required(),
     },
     {
-      name: 'percentage',
-      title: 'Proficiency Percentage',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(100),
-    },
-    {
       name: 'order',
       title: 'Display Order',
       type: 'number',
@@ -33,13 +27,13 @@ const skillSchema = {
   preview: {
     select: {
       title: 'name',
-      subtitle: 'percentage',
+      subtitle: 'icon',
     },
     prepare(selection) {
       const {title, subtitle} = selection;
       return {
         title: title,
-        subtitle: `${subtitle}%`,
+        subtitle: subtitle ? `Icon: ${subtitle}` : undefined,
       };
     }
   }

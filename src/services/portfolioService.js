@@ -67,8 +67,7 @@ export async function getSkillsData() {
       `*[_type == "skill"] | order(order asc){
         _id,
         name,
-        icon,
-        percentage
+        icon
       }`
     );
 
