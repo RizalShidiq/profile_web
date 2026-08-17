@@ -36,6 +36,24 @@ export default async function HeroSection() {
           </a>
         </div>
       </div>
+
+      {/* Scroll Down Arrow Navigation */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
+        <a
+          href="#about"
+          className="group flex flex-col items-center gap-1.5 text-gray-400 hover:text-primary transition-colors focus:outline-none"
+          aria-label="Scroll down to About Me"
+        >
+          <span className="text-xs uppercase tracking-widest font-semibold opacity-70 group-hover:opacity-100 transition-opacity">
+            Scroll Down
+          </span>
+          <div className="w-10 h-10 rounded-full bg-surface-dark border border-border-card group-hover:border-primary flex items-center justify-center transition-all group-hover:scale-110 shadow-lg shadow-black/20">
+            <span className="material-symbols-outlined text-2xl text-primary animate-bounce">
+              keyboard_arrow_down
+            </span>
+          </div>
+        </a>
+      </div>
     </section>
   );
 }
