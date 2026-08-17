@@ -31,7 +31,6 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
     { name: "Experience", href: "#experience" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
@@ -40,17 +39,17 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 w-full z-50 glass-nav border-b border-border-card">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+        <Link href="#home" className="flex items-center gap-2">
           <span className="material-symbols-outlined text-primary text-3xl">code</span>
-          <h1 className="text-xl font-bold tracking-tight">Rizal Nur Afifuddin Shidiq</h1>
-        </div>
+          <span className="text-xl font-bold tracking-tight text-white">Rizal Nur Afifuddin Shidiq</span>
+        </Link>
         <nav className="hidden md:flex gap-8 items-center">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               className={`text-sm font-medium transition-colors hover:text-primary ${
-                activeSection === link.href.substring(1) ? "text-primary" : ""
+                activeSection === link.href.substring(1) ? "text-primary" : "text-gray-300"
               }`}
             >
               {link.name}
