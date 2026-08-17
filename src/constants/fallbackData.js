@@ -19,7 +19,7 @@ export const DEFAULT_EXPERIENCE = [
     _id: "1",
     role: "IT Strategy & Architecture Intern",
     company: "PT. Bank Negara Indonesia (Persero) Tbk.",
-    period: "April 2026 – Present",
+    period: "April 2026 – Juli 2026",
     location: "Jakarta, Indonesia",
     description:
       "Implemented Software Testing Life Cycle (STLC) for the DigiMS Enhancement project (P24105) based on enterprise microservices architecture and Oracle DB.",
