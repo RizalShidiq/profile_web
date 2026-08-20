@@ -1,168 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-
-/**
- * Component to render markdown content with clean styling
- */
-function MarkdownRenderer({ content }) {
-  if (!content) return null;
-
-  const lines = content.split(/\r?\n/);
-  const elements = [];
-  let inCodeBlock = false;
-  let codeBlockContent = [];
-  let currentList = [];
-
-  const flushList = () => {
-    if (currentList.length > 0) {
-      elements.push(
-        <ul key={`list-${elements.length}`} className="space-y-2 my-3 pl-2">
-          {currentList.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 text-gray-300 text-sm leading-relaxed">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
-              <span>{renderInlineMarkdown(item)}</span>
-            </li>
-          ))}
-        </ul>
-      );
-      currentList = [];
-    }
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    // Handle code blocks (```)
-    if (line.trim().startsWith("```")) {
-      flushList();
-      if (inCodeBlock) {
-        elements.push(
-          <pre
-            key={`code-${elements.length}`}
-            className="bg-[#0b0c16] border border-border-card p-4 rounded-xl text-xs font-mono text-gray-200 overflow-x-auto my-4"
-          >
-            <code>{codeBlockContent.join("\n")}</code>
-          </pre>
-        );
-        codeBlockContent = [];
-        inCodeBlock = false;
-      } else {
-        inCodeBlock = true;
-      }
-      continue;
-    }
-
-    if (inCodeBlock) {
-      codeBlockContent.push(line);
-      continue;
-    }
-
-    // Ignore empty lines
-    if (!line.trim()) {
-      flushList();
-      continue;
-    }
-
-    // Headings
-    if (line.startsWith("# ")) {
-      flushList();
-      elements.push(
-        <h3
-          key={`h1-${elements.length}`}
-          className="text-xl sm:text-2xl font-bold text-white mt-6 mb-3 border-b border-border-card pb-2"
-        >
-          {renderInlineMarkdown(line.replace(/^#\s+/, ""))}
-        </h3>
-      );
-    } else if (line.startsWith("## ")) {
-      flushList();
-      elements.push(
-        <h4
-          key={`h2-${elements.length}`}
-          className="text-lg sm:text-xl font-bold text-primary mt-5 mb-2.5"
-        >
-          {renderInlineMarkdown(line.replace(/^##\s+/, ""))}
-        </h4>
-      );
-    } else if (line.startsWith("### ")) {
-      flushList();
-      elements.push(
-        <h5
-          key={`h3-${elements.length}`}
-          className="text-base font-semibold text-white mt-4 mb-2"
-        >
-          {renderInlineMarkdown(line.replace(/^###\s+/, ""))}
-        </h5>
-      );
-    } else if (line.trim().startsWith("- ") || line.trim().startsWith("* ")) {
-      // List items
-      currentList.push(line.trim().replace(/^[-*]\s+/, ""));
-    } else if (/^\d+\.\s+/.test(line.trim())) {
-      // Numbered items
-      currentList.push(line.trim().replace(/^\d+\.\s+/, ""));
-    } else {
-      flushList();
-      // Regular paragraph
-      elements.push(
-        <p
-          key={`p-${elements.length}`}
-          className="text-gray-300 text-sm sm:text-base leading-relaxed my-2.5"
-        >
-          {renderInlineMarkdown(line)}
-        </p>
-      );
-    }
-  }
-
-  flushList();
-
-  return <div className="markdown-body space-y-1">{elements}</div>;
-}
-
-/**
- * Helper to render inline markdown like bold, code, links
- */
-function renderInlineMarkdown(text) {
-  if (!text) return "";
-
-  // Split by inline markdown patterns
-  const parts = text.split(/(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g);
-
-  return parts.map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={index} className="font-semibold text-white">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    if (part.startsWith("`") && part.endsWith("`")) {
-      return (
-        <code
-          key={index}
-          className="px-1.5 py-0.5 rounded bg-[#0b0c16] border border-border-card text-primary font-mono text-xs"
-        >
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
-    if (linkMatch) {
-      return (
-        <a
-          key={index}
-          href={linkMatch[2]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary underline hover:text-white transition-colors"
-        >
-          {linkMatch[1]}
-        </a>
-      );
-    }
-    return part;
-  });
-}
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function ProjectsClient({ projects }) {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -290,20 +129,20 @@ export default function ProjectsClient({ projects }) {
         ))}
       </div>
 
-      {/* Full Project README Details Modal */}
+      {/* Full Project Details Modal */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300"
           onClick={closeModal}
         >
           <div
-            className="bg-[#121424] border border-border-card rounded-3xl w-full max-w-3xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+            className="bg-[#121424] border border-border-card rounded-3xl w-full max-w-3xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl animate-in fade-in zoom-in-95 duration-200 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={closeModal}
-              className="absolute top-6 right-6 w-10 h-10 rounded-full bg-surface-dark border border-border-card text-gray-400 hover:text-white hover:border-primary flex items-center justify-center transition-colors"
+              className="absolute top-6 right-6 w-10 h-10 rounded-full bg-surface-dark border border-border-card text-gray-400 hover:text-white hover:border-primary flex items-center justify-center transition-colors z-10"
               title="Close modal (Esc)"
             >
               <span className="material-symbols-outlined text-xl">close</span>
@@ -336,9 +175,9 @@ export default function ProjectsClient({ projects }) {
               </div>
             </div>
 
-            {/* Technologies */}
+            {/* Technologies Badges */}
             {selectedProject.techStack && selectedProject.techStack.length > 0 && (
-              <div className="mb-6 pb-6 border-b border-border-card flex flex-wrap gap-2">
+              <div className="mb-6 pb-4 border-b border-border-card flex flex-wrap gap-2">
                 {selectedProject.techStack.map((tech, i) => (
                   <span
                     key={i}
@@ -350,12 +189,122 @@ export default function ProjectsClient({ projects }) {
               </div>
             )}
 
-            {/* Modal Body: Full README Content */}
-            <div className="space-y-4">
+            {/* Modal Body: Rich Markdown Viewer */}
+            <div className="flex-grow overflow-y-auto pr-1">
               {selectedProject.readmeContent ? (
-                <MarkdownRenderer content={selectedProject.readmeContent} />
+                <div className="markdown-content text-gray-200">
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      h1: ({ children }) => (
+                        <h1 className="text-2xl sm:text-3xl font-bold text-white mt-6 mb-4 border-b border-border-card pb-2">
+                          {children}
+                        </h1>
+                      ),
+                      h2: ({ children }) => (
+                        <h2 className="text-xl sm:text-2xl font-bold text-primary mt-6 mb-3 border-b border-border-card/40 pb-1.5">
+                          {children}
+                        </h2>
+                      ),
+                      h3: ({ children }) => (
+                        <h3 className="text-lg sm:text-xl font-semibold text-white mt-5 mb-2">
+                          {children}
+                        </h3>
+                      ),
+                      h4: ({ children }) => (
+                        <h4 className="text-base font-semibold text-gray-200 mt-4 mb-2">
+                          {children}
+                        </h4>
+                      ),
+                      p: ({ children }) => (
+                        <p className="text-gray-300 text-sm sm:text-base leading-relaxed my-3">
+                          {children}
+                        </p>
+                      ),
+                      ul: ({ children }) => (
+                        <ul className="list-disc pl-6 space-y-2 my-3 text-gray-300 text-sm sm:text-base leading-relaxed marker:text-primary">
+                          {children}
+                        </ul>
+                      ),
+                      ol: ({ children }) => (
+                        <ol className="list-decimal pl-6 space-y-2 my-3 text-gray-300 text-sm sm:text-base leading-relaxed marker:text-primary">
+                          {children}
+                        </ol>
+                      ),
+                      li: ({ children }) => (
+                        <li className="leading-relaxed">{children}</li>
+                      ),
+                      blockquote: ({ children }) => (
+                        <blockquote className="border-l-4 border-primary pl-4 py-2 my-4 bg-surface-dark/40 rounded-r-xl italic text-gray-300 text-sm sm:text-base">
+                          {children}
+                        </blockquote>
+                      ),
+                      code: ({ inline, className, children, ...props }) => {
+                        return inline ? (
+                          <code
+                            className="px-1.5 py-0.5 rounded bg-[#0b0c16] border border-border-card text-primary font-mono text-xs"
+                            {...props}
+                          >
+                            {children}
+                          </code>
+                        ) : (
+                          <code className="text-xs sm:text-sm font-mono text-gray-200" {...props}>
+                            {children}
+                          </code>
+                        );
+                      },
+                      pre: ({ children }) => (
+                        <pre className="bg-[#0b0c16] border border-border-card p-4 sm:p-5 rounded-2xl overflow-x-auto my-4 shadow-inner text-xs sm:text-sm font-mono text-gray-200">
+                          {children}
+                        </pre>
+                      ),
+                      a: ({ href, children }) => (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline hover:text-white transition-colors break-words font-medium"
+                        >
+                          {children}
+                        </a>
+                      ),
+                      table: ({ children }) => (
+                        <div className="overflow-x-auto my-4 rounded-xl border border-border-card">
+                          <table className="w-full border-collapse text-left text-sm">
+                            {children}
+                          </table>
+                        </div>
+                      ),
+                      thead: ({ children }) => (
+                        <thead className="bg-surface-dark text-white font-semibold border-b border-border-card">
+                          {children}
+                        </thead>
+                      ),
+                      th: ({ children }) => (
+                        <th className="p-3 border-r border-border-card last:border-r-0">
+                          {children}
+                        </th>
+                      ),
+                      td: ({ children }) => (
+                        <td className="p-3 border-t border-r border-border-card last:border-r-0 text-gray-300">
+                          {children}
+                        </td>
+                      ),
+                      hr: () => <hr className="my-6 border-border-card" />,
+                      img: ({ src, alt }) => (
+                        <img
+                          src={src}
+                          alt={alt}
+                          className="rounded-2xl max-w-full my-4 border border-border-card shadow-lg"
+                        />
+                      ),
+                    }}
+                  >
+                    {selectedProject.readmeContent}
+                  </ReactMarkdown>
+                </div>
               ) : (
-                <div className="py-4">
+                <div className="py-6">
                   <h4 className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">
                     Deskripsi Project
                   </h4>
