@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
 
 export default function ProjectsClient({ projects }) {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -189,12 +190,13 @@ export default function ProjectsClient({ projects }) {
               </div>
             )}
 
-            {/* Modal Body: Rich Markdown Viewer */}
+            {/* Modal Body: Rich Markdown Viewer with HTML Support */}
             <div className="flex-grow overflow-y-auto pr-1">
               {selectedProject.readmeContent ? (
                 <div className="markdown-content text-gray-200">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
+                    rehypePlugins={[rehypeRaw]}
                     components={{
                       h1: ({ children }) => (
                         <h1 className="text-2xl sm:text-3xl font-bold text-white mt-6 mb-4 border-b border-border-card pb-2">
@@ -216,8 +218,13 @@ export default function ProjectsClient({ projects }) {
                           {children}
                         </h4>
                       ),
-                      p: ({ children }) => (
-                        <p className="text-gray-300 text-sm sm:text-base leading-relaxed my-3">
+                      p: ({ align, children, ...props }) => (
+                        <p
+                          className={`text-gray-300 text-sm sm:text-base leading-relaxed my-3 ${
+                            align === "center" ? "text-center" : ""
+                          }`}
+                          {...props}
+                        >
                           {children}
                         </p>
                       ),
@@ -263,7 +270,7 @@ export default function ProjectsClient({ projects }) {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline hover:text-white transition-colors break-words font-medium"
+                          className="text-primary underline hover:text-white transition-colors break-words font-medium inline-flex items-center gap-1"
                         >
                           {children}
                         </a>
@@ -291,13 +298,22 @@ export default function ProjectsClient({ projects }) {
                         </td>
                       ),
                       hr: () => <hr className="my-6 border-border-card" />,
-                      img: ({ src, alt }) => (
-                        <img
-                          src={src}
-                          alt={alt}
-                          className="rounded-2xl max-w-full my-4 border border-border-card shadow-lg"
-                        />
-                      ),
+                      img: ({ src, alt, ...props }) => {
+                        // If it's a small badge image (like shields.io), display inline-block
+                        const isBadge = src && (src.includes("shields.io") || src.includes("badge"));
+                        return (
+                          <img
+                            src={src}
+                            alt={alt || ""}
+                            className={
+                              isBadge
+                                ? "inline-block align-middle mr-1.5 mb-1.5 max-h-7 rounded"
+                                : "rounded-2xl max-w-full my-4 border border-border-card shadow-lg"
+                            }
+                            {...props}
+                          />
+                        );
+                      },
                     }}
                   >
                     {selectedProject.readmeContent}
